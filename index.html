@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kissaki Sushi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .app-header h1{font-size:24px;line-height:1.2;margin:0}
+    @media (max-width:760px){
+      .app-header h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>🍣 Kissaki Sushi 🍣</h1>
+    </div>
+    <div class="header-actions">
+      <button id="packagesBtn" class="btn">📋 Package details</button>
+      <button id="recipesBtn" class="btn">📋 Recipes</button>
+      <button id="copyBtn" class="btn">📋 Copy receipt</button>
+      <button id="clearBtn" class="btn btn-danger">Clear all</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel add-item">
+      <h2>Add item</h2>
+      <form id="addForm" autocomplete="off">
+        <div class="grid">
+          <label for="nameInput">
+            Item Name
+            <input type="text" id="nameInput" placeholder="e.g., Sushi" required aria-describedby="nameHelp" />
+            <span id="nameHelp" class="sr-only">Enter the name of the menu item</span>
+          </label>
+          <label for="priceInput">
+            Price ($)
+            <input type="number" id="priceInput" min="0" step="0.01" placeholder="0.00" required aria-describedby="priceHelp" />
+            <span id="priceHelp" class="sr-only">Enter the price in dollars and cents</span>
+          </label>
+          <label for="qtyInput">
+            Quantity
+            <input type="number" id="qtyInput" min="1" step="1" value="1" required aria-describedby="qtyHelp" />
+            <span id="qtyHelp" class="sr-only">Enter the quantity of items</span>
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+
+
+    <section class="panel quick-menu">
+      <h2>Quick menu</h2>
+      <div id="quickMenu">
+        <div class="qm-group">
+          <h3>🥢 Starters </h3>
+          <div class="chip-list">
+            <button class="chip" data-name="Sushi" data-price="160">🍣 Sushi — $160</button>
+            <button class="chip" data-name="Miso Soup" data-price="130">🍲 Miso Soup — $130</button>
+            <button class="chip" data-name="Bento Box" data-price="150">🍱 Bento Box — $150</button>
+            <button class="chip" data-name="Ramen" data-price="120">🍜 Ramen — $120</button>
+            <button class="chip" data-name="Spicy Ramen" data-price="160">🌶️🍜 Spicy Ramen — $160</button>
+            <button class="chip" data-name="Nigiri" data-price="100">🦑 Nigiri — $100</button>
+            <button class="chip" data-name="Kimchi" data-price="100">🥬 Kimchi — $100</button>
+            <button class="chip" data-name="Mochi" data-price="80">🍥 Mochi — $80</button>
+            <button class="chip" data-name="Rice" data-price="50">🍙 Rice — $50</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>🥤 Beverages </h3>
+          <div class="chip-list">
+            <button class="chip" data-name="Water" data-price="20">💧 Water — $20</button>
+            <button class="chip" data-name="Coke" data-price="50">🥤 Coke — $50</button>
+            <button class="chip" data-name="Fanta" data-price="50">🥤 Fanta — $50</button>
+            <button class="chip" data-name="Sprite" data-price="50">🥤 Sprite — $50</button>
+            <button class="chip" data-name="Pepsi" data-price="50">🥤 Pepsi — $50</button>
+            <button class="chip" data-name="Capri" data-price="80">🧃 Capri — $80</button>
+            <button class="chip" data-name="Green Tea" data-price="80">🍵 Green Tea — $80</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>✨ Special Drinks |🍹Shakes</h3>
+          <div class="chip-list">
+            <button class="chip" data-name="Strawberry Shake" data-price="100">🍓 Strawberry Shake — $100</button>
+            <button class="chip" data-name="Mango Shake" data-price="100">🥭 Mango Shake — $100</button>
+            <button class="chip" data-name="Pineapple Shake" data-price="100">🍍 Pineapple Shake — $100</button>
+            <button class="chip" data-name="Milk Shake" data-price="100">🥛 Milk Shake — $100</button>
+            <button class="chip" data-name="Mix Fruit Shake" data-price="150">🍇 Mix Fruit Shake — $150</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>🍺🍷 Alcohol Menu | Special Menu</h3>
+          <div class="chip-list">
+            <button class="chip" data-name="Asahi Beer" data-price="100">🍺 Asahi Beer — $100</button>
+            <button class="chip" data-name="Beer" data-price="120">🍻 Beer — $120</button>
+            <button class="chip" data-name="Wine" data-price="200">🍷 Wine — $200</button>
+            <button class="chip" data-name="Whiskey" data-price="300">🥃 Whiskey — $300</button>
+            <button class="chip" data-name="Rum" data-price="400">🍹 Rum — $400</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>📋🍱 Combo Meal Packages </h3>
+          <div class="chip-list">
+            <button class="chip" title="🍲 2x Miso Soup | 🥤 2x Sprite" data-name="Small" data-price="300">🟢 Small — $300</button>
+            <button class="chip" title="🍲 2x Miso Soup | 🍣 2x Sushi | 🥤 2x Fanta | 🧃 2x Capri" data-name="Medium" data-price="550">🟡 Medium — $550</button>
+            <button class="chip" title="🍲 2x Miso Soup | 🍱 2x Bento Box | 🌶️🍜 2x Spicy Ramen | 🧃 4x Capri" data-name="Large" data-price="800">🔴 Large — $800</button>
+            <button class="chip" title="🌶️🍜 5x Spicy Ramen | 🧃 4x Capri" data-name="PD, EMS & State Meal" data-price="700">🚓🚑 PD, EMS & State Meal — $700</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>🍰🍡 Dessert Meals</h3>
+          <div class="chip-list">
+            <button class="chip" title="🍥 5x Mochi | 🍓🥭🍍 4x Fruit Shake" data-name="Mini Pack (For 1 Person)" data-price="700">🧁 Mini Pack (For 1 Person) — $700</button>
+            <button class="chip" title="🍥 4x Mochi | 🥬 4x Kimchi | 🍵 4x Green Tea | ☕ 4x Bean Coffee" data-name="Medium Pack (For 2 Persons)" data-price="1000">🍮 Medium Pack (For 2 Persons) — $1000</button>
+            <button class="chip" title="🥬 4x Kimchi | 🍥 4x Mochi | 🦑 4x Nigiri | 🍇 6x Mix Fruit Shake | ☕ 6x Bean Coffee" data-name="Large Pack (For 4 Persons)" data-price="1999">🎂 Large Pack (For 4 Persons) — $1999</button>
+          </div>
+        </div>
+
+        <div class="qm-group">
+          <h3>🍾🎉 Alcoholic Packages (Party Only)</h3>
+          <div class="chip-list">
+            <button class="chip" title="🍺 4x Asahi Beer | 🌶️🍜 8x Spicy Ramen | 🥤 4x Sprite" data-name="Smooth Party Pack (For 2)" data-price="1600">🎶 Smooth Party Pack (For 2) — $1600</button>
+            <button class="chip" title="🍷 6x Wine | 🍱 6x Bento Box" data-name="Romantic Nights Pack (For Couple Only)" data-price="1800">❤️ Romantic Nights Pack (For Couple Only) — $1800</button>
+            <button class="chip" title="🍹 4x Rum | 🌶️🍜 12x Spicy Ramen | 🍻 4x Beer" data-name="Homies Party Pack (For 4 Persons)" data-price="2100">👯 Homies Party Pack (For 4 Persons) — $2100</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel items">
+      <h2>Items</h2>
+      <div class="table-wrap">
+        <table id="itemsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody">
+            <tr class="empty">
+              <td colspan="6">No items yet. Add from above or use quick menu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel totals">
+      <h2>Totals</h2>
+      <div class="totals-grid">
+        <div class="row">
+          <span>Subtotal</span>
+          <strong id="subtotal">$0.00</strong>
+        </div>
+        <div class="row">
+          <label for="taxInput">Tax (%)</label>
+          <input id="taxInput" type="number" step="0.01" min="0" value="0" />
+        </div>
+        <div class="row">
+          <label for="discountInput">Discount (%)</label>
+          <input id="discountInput" type="number" step="0.01" min="0" value="0" />
+        </div>
+        <div class="row">
+          <label for="dateInput">Date (optional)</label>
+          <input id="dateInput" type="date" />
+        </div>
+        <div class="row">
+          <label for="cidInput">CID (optional)</label>
+          <input id="cidInput" type="text" placeholder="Customer ID" />
+        </div>
+        <div class="row final">
+          <span>Grand Total</span>
+          <strong id="grandTotal">$0.00</strong>
+        </div>
+      </div>
+      <div class="note">
+        Values are saved locally in your browser.
+      </div>
+    </section>
+
+    <section class="panel receipt only-print">
+      <h2>Receipt</h2>
+      <div id="receipt"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>💖 Devloped By Ayon Ahmed</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
